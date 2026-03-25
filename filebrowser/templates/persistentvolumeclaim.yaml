@@ -1,0 +1,50 @@
+{{- if .Values.persistence.data.enabled }}
+{{- if .Values.persistence.data.existingClaim }}
+{{- else }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ template "filebrowser.fullname" . }}-local-data-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 10Gi
+{{- end }}
+{{- end }}
+{{- if .Values.persistence.database.enabled }}
+{{- if .Values.persistence.database.existingClaim }}
+{{- else }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ template "filebrowser.fullname" . }}-local-database-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 5Gi
+{{- end }}
+{{- end }}
+{{- if .Values.persistence.config.enabled }}
+{{- if .Values.persistence.config.existingClaim }}
+{{- else }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ template "filebrowser.fullname" . }}-local-config-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 1Gi
+{{- end }}
+{{- end }}
