@@ -1,0 +1,14 @@
+apiVersion: v1
+entries:
+  filebrowser:
+  - apiVersion: v2
+    appVersion: 2.62.1
+    created: "2026-03-25T21:22:50.1194924+09:00"
+    description: A Helm chart for filebrowser
+    digest: cef2304e9691375290fbe9347cb9bb9aa5c0035ec11b36e6b046008c2b259a50
+    name: filebrowser
+    type: application
+    urls:
+    - filebrowser-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-03-25T21:22:50.1181644+09:00"
